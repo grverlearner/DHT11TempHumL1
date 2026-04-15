@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sensor DHT11 · UNJBG</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0e1a;
+      --bg2: #111623;
+      --bg3: #1a2035;
+      --accent: #00e5ff;
+      --accent2: #7c3aed;
+      --text: #e8eaf0;
+      --muted: #8892a4;
+      --border: rgba(0,229,255,0.15);
+      --card: rgba(255,255,255,0.04);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* GRID BG */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(10,14,26,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Space Mono', monospace;
+      font-size: 13px;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 7rem 2rem 4rem;
+    }
+
+    .hero-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(0,229,255,0.08);
+      border: 1px solid var(--border);
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 2rem;
+      display: inline-block;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .hero h1 {
+      font-family: 'Space Mono', monospace;
+      font-size: clamp(2rem, 6vw, 4.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+
+    .hero h1 span {
+      display: block;
+      background: linear-gradient(90deg, var(--accent), #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-desc {
+      max-width: 600px;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--muted);
+      margin-bottom: 3rem;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    .hero-badges {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+
+    .badge {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      padding: 6px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* SENSOR VISUAL */
+    .sensor-visual {
+      margin: 3rem 0 0;
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+    .sensor-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 2rem;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem 2.5rem;
+    }
+    .sensor-metric {
+      text-align: center;
+    }
+    .sensor-metric .val {
+      font-family: 'Space Mono', monospace;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .sensor-metric .unit {
+      font-family: 'Space Mono', monospace;
+      font-size: 1rem;
+      color: var(--accent);
+      opacity: 0.6;
+    }
+    .sensor-metric .lbl {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .sensor-divider {
+      width: 1px;
+      height: 48px;
+      background: var(--border);
+    }
+    .live-dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-right: 6px;
+      animation: pulse 1.5s infinite;
+    }
+
+    /* SECTIONS */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 5rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Space Mono', monospace;
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      font-weight: 700;
+      margin-bottom: 3rem;
+      color: var(--text);
+    }
+
+    /* PROYECTO */
+    .project-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    @media (max-width: 640px) { .project-grid { grid-template-columns: 1fr; } }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .project-card:hover {
+      border-color: rgba(0,229,255,0.4);
+      transform: translateY(-2px);
+    }
+    .project-card .icon {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+    .project-card h3 {
+      font-family: 'Space Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .project-card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* TEAM */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .member-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: border-color 0.3s, transform 0.3s;
+      cursor: default;
+    }
+    .member-card:hover {
+      border-color: rgba(0,229,255,0.4);
+      transform: translateY(-4px);
+    }
+
+    .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0 auto 1rem;
+      border: 2px solid var(--border);
+    }
+
+    .av-0 { background: rgba(0,229,255,0.1); color: var(--accent); border-color: rgba(0,229,255,0.3); }
+    .av-1 { background: rgba(124,58,237,0.12); color: #a78bfa; border-color: rgba(124,58,237,0.3); }
+    .av-2 { background: rgba(16,185,129,0.1); color: #34d399; border-color: rgba(16,185,129,0.3); }
+    .av-3 { background: rgba(245,158,11,0.1); color: #fbbf24; border-color: rgba(245,158,11,0.3); }
+    .av-4 { background: rgba(239,68,68,0.1); color: #f87171; border-color: rgba(239,68,68,0.3); }
+
+    .member-name {
+      font-family: 'Space Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .member-role {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* STACK */
+    .stack-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .stack-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      color: var(--text);
+      letter-spacing: 0.05em;
+      transition: border-color 0.2s;
+    }
+    .stack-item:hover { border-color: rgba(0,229,255,0.4); }
+    .stack-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+    }
+
+    /* FOOTER */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 3rem 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      font-family: 'Space Mono', monospace;
+      letter-spacing: 0.05em;
+    }
+    footer span { color: var(--accent); }
+
+    /* DIVIDER LINE */
+    .line-divider {
+      height: 1px;
+      background: var(--border);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .sensor-box { flex-direction: column; gap: 1rem; }
+      .sensor-divider { width: 48px; height: 1px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">DHT11 · UNJBG</div>
+    <ul class="nav-links">
+      <li><a href="#proyecto">Proyecto</a></li>
+      <li><a href="#equipo">Equipo</a></li>
+      <li><a href="#stack">Tecnologías</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-tag"><span class="live-dot"></span>Investigación Activa · 2025</div>
+    <h1>
+      Sensor DHT11
+      <span>Temperatura & Humedad</span>
+    </h1>
+    <p class="hero-desc">
+      Repositorio para almacenar data capturada con el sensor DHT-11 sobre temperatura y humedad, desde una placa de desarrollo ESP32.
+    </p>
+    <div class="hero-badges">
+      <div class="badge">ESP32</div>
+      <div class="badge">DHT11</div>
+      <div class="badge">IoT</div>
+      <div class="badge">UNJBG</div>
+      <div class="badge">Ciencias · Tecnología</div>
+    </div>
+    <div class="sensor-visual">
+      <div class="sensor-box">
+        <div class="sensor-metric">
+          <div><span class="val" id="temp">24.5</span><span class="unit">°C</span></div>
+          <div class="lbl">Temperatura</div>
+        </div>
+        <div class="sensor-divider"></div>
+        <div class="sensor-metric">
+          <div><span class="val" id="hum">61</span><span class="unit">%</span></div>
+          <div class="lbl">Humedad</div>
+        </div>
+        <div class="sensor-divider"></div>
+        <div class="sensor-metric">
+          <div><span class="val" style="font-size:1.2rem; color:#a78bfa;">ESP32</span></div>
+          <div class="lbl">Plataforma</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="line-divider"></div>
+
+  <!-- PROYECTO -->
+  <section id="proyecto">
+    <div class="fade-in">
+      <p class="section-label">// 01 — El proyecto</p>
+      <h2 class="section-title">¿Qué estamos desarrollando?</h2>
+    </div>
+    <div class="project-grid">
+      <div class="project-card fade-in">
+        <div class="icon">📡</div>
+        <h3>Captura de datos</h3>
+        <p>El sensor DHT11 conectado a una placa ESP32 captura en tiempo real los valores de temperatura y humedad del ambiente.</p>
+      </div>
+      <div class="project-card fade-in">
+        <div class="icon">🗄️</div>
+        <h3>Repositorio de datos</h3>
+        <p>Los datos capturados se almacenan en un repositorio estructurado para su posterior análisis y visualización.</p>
+      </div>
+      <div class="project-card fade-in">
+        <div class="icon">🔌</div>
+        <h3>Hardware ESP32</h3>
+        <p>Placa de desarrollo de bajo consumo con conectividad Wi-Fi y Bluetooth integrada, ideal para proyectos IoT.</p>
+      </div>
+      <div class="project-card fade-in">
+        <div class="icon">📊</div>
+        <h3>Análisis</h3>
+        <p>Los datos almacenados permiten identificar patrones de temperatura y humedad a lo largo del tiempo.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="line-divider"></div>
+
+  <!-- EQUIPO -->
+  <section id="equipo">
+    <div class="fade-in">
+      <p class="section-label">// 02 — Integrantes</p>
+      <h2 class="section-title">Equipo de investigación</h2>
+    </div>
+    <div class="team-grid">
+      <div class="member-card fade-in">
+        <div class="avatar av-0">GC</div>
+        <div class="member-name">Grover Chambilla</div>
+        <div class="member-role">Investigador</div>
+      </div>
+      <div class="member-card fade-in">
+        <div class="avatar av-1">NC</div>
+        <div class="member-name">Noemí Chura</div>
+        <div class="member-role">Investigadora</div>
+      </div>
+      <div class="member-card fade-in">
+        <div class="avatar av-2">KQ</div>
+        <div class="member-name">Katherin Quispe</div>
+        <div class="member-role">Investigadora</div>
+      </div>
+      <div class="member-card fade-in">
+        <div class="avatar av-3">LH</div>
+        <div class="member-name">Lizeth Hancco</div>
+        <div class="member-role">Investigadora</div>
+      </div>
+      <div class="member-card fade-in">
+        <div class="avatar av-4">FM</div>
+        <div class="member-name">Fernanda Mamani</div>
+        <div class="member-role">Investigadora</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="line-divider"></div>
+
+  <!-- STACK -->
+  <section id="stack">
+    <div class="fade-in">
+      <p class="section-label">// 03 — Tecnologías</p>
+      <h2 class="section-title">Stack tecnológico</h2>
+    </div>
+    <div class="stack-row fade-in">
+      <div class="stack-item"><div class="stack-dot" style="background:#00e5ff;"></div>Sensor DHT11</div>
+      <div class="stack-item"><div class="stack-dot" style="background:#a78bfa;"></div>ESP32</div>
+      <div class="stack-item"><div class="stack-dot" style="background:#34d399;"></div>Wi-Fi / IoT</div>
+      <div class="stack-item"><div class="stack-dot" style="background:#fbbf24;"></div>Arduino IDE</div>
+      <div class="stack-item"><div class="stack-dot" style="background:#f87171;"></div>Almacenamiento de datos</div>
+      <div class="stack-item"><div class="stack-dot" style="background:#00e5ff;"></div>Monitoreo en tiempo real</div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Universidad Nacional Jorge Basadre Grohmann · <span>UNJBG</span></p>
+    <p style="margin-top:8px; font-size:11px; opacity:0.5;">Proyecto: Sensor DHT11 Temperatura & Humedad · 2025</p>
+  </footer>
+
+  <script>
+    // Animación de números del sensor (simulación)
+    function randomize(base, range) {
+      return (base + (Math.random() - 0.5) * range).toFixed(1);
+    }
+    setInterval(() => {
+      document.getElementById('temp').textContent = randomize(24.5, 2);
+      document.getElementById('hum').textContent = Math.round(61 + (Math.random() - 0.5) * 6);
+    }, 3000);
+
+    // Scroll fade-in
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
