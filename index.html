@@ -2,9 +2,10 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sensor DHT11 · UNJBG</title>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>DHT11 · UNJBG · Perfiles Creativos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -18,10 +19,12 @@
       --muted: #8892a4;
       --border: rgba(0,229,255,0.15);
       --card: rgba(255,255,255,0.04);
+      --success: #10b981;
+      --warning: #f59e0b;
+      --pink: #ec4899;
     }
 
     html { scroll-behavior: smooth; }
-
     body {
       background: var(--bg);
       color: var(--text);
@@ -30,20 +33,16 @@
       overflow-x: hidden;
     }
 
-    /* GRID BG */
     body::before {
       content: '';
       position: fixed;
       inset: 0;
-      background-image:
-        linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+      background-image: linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
       background-size: 48px 48px;
       pointer-events: none;
       z-index: 0;
     }
 
-    /* NAV */
     nav {
       position: fixed;
       top: 0; left: 0; right: 0;
@@ -56,28 +55,11 @@
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
-    .nav-logo {
-      font-family: 'Space Mono', monospace;
-      font-size: 13px;
-      color: var(--accent);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-    }
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 13px;
-      letter-spacing: 0.05em;
-      transition: color 0.2s;
-    }
+    .nav-logo { font-family: 'Space Mono', monospace; font-size: 13px; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 13px; transition: color 0.2s; }
     .nav-links a:hover { color: var(--accent); }
 
-    /* HERO */
     .hero {
       position: relative;
       z-index: 1;
@@ -89,7 +71,6 @@
       text-align: center;
       padding: 7rem 2rem 4rem;
     }
-
     .hero-tag {
       font-family: 'Space Mono', monospace;
       font-size: 11px;
@@ -104,17 +85,14 @@
       display: inline-block;
       animation: fadeUp 0.6s ease both;
     }
-
     .hero h1 {
       font-family: 'Space Mono', monospace;
       font-size: clamp(2rem, 6vw, 4.5rem);
       font-weight: 700;
       line-height: 1.1;
-      letter-spacing: -0.02em;
       margin-bottom: 1.5rem;
       animation: fadeUp 0.6s 0.1s ease both;
     }
-
     .hero h1 span {
       display: block;
       background: linear-gradient(90deg, var(--accent), #a78bfa);
@@ -122,41 +100,11 @@
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
+    .hero-desc { max-width: 600px; font-size: 16px; color: var(--muted); margin-bottom: 3rem; animation: fadeUp 0.6s 0.2s ease both; }
+    .hero-badges { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; animation: fadeUp 0.6s 0.3s ease both; }
+    .badge { font-family: 'Space Mono', monospace; font-size: 11px; padding: 6px 14px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--muted); }
 
-    .hero-desc {
-      max-width: 600px;
-      font-size: 16px;
-      line-height: 1.7;
-      color: var(--muted);
-      margin-bottom: 3rem;
-      animation: fadeUp 0.6s 0.2s ease both;
-    }
-
-    .hero-badges {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      justify-content: center;
-      animation: fadeUp 0.6s 0.3s ease both;
-    }
-
-    .badge {
-      font-family: 'Space Mono', monospace;
-      font-size: 11px;
-      padding: 6px 14px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-
-    /* SENSOR VISUAL */
-    .sensor-visual {
-      margin: 3rem 0 0;
-      animation: fadeUp 0.6s 0.4s ease both;
-    }
+    .sensor-visual { margin: 3rem 0 0; animation: fadeUp 0.6s 0.4s ease both; }
     .sensor-box {
       display: inline-flex;
       align-items: center;
@@ -166,396 +114,190 @@
       border-radius: 16px;
       padding: 1.5rem 2.5rem;
     }
-    .sensor-metric {
-      text-align: center;
-    }
-    .sensor-metric .val {
-      font-family: 'Space Mono', monospace;
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
-    .sensor-metric .unit {
-      font-family: 'Space Mono', monospace;
-      font-size: 1rem;
-      color: var(--accent);
-      opacity: 0.6;
-    }
-    .sensor-metric .lbl {
-      font-size: 11px;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-    .sensor-divider {
-      width: 1px;
-      height: 48px;
-      background: var(--border);
-    }
-    .live-dot {
-      display: inline-block;
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      margin-right: 6px;
-      animation: pulse 1.5s infinite;
-    }
+    .sensor-metric { text-align: center; }
+    .sensor-metric .val { font-family: 'Space Mono', monospace; font-size: 2rem; font-weight: 700; color: var(--accent); }
+    .sensor-metric .unit { font-family: 'Space Mono', monospace; font-size: 1rem; color: var(--accent); opacity: 0.6; }
+    .sensor-metric .lbl { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+    .sensor-divider { width: 1px; height: 48px; background: var(--border); }
+    .live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 6px; animation: pulse 1.5s infinite; }
 
-    /* SECTIONS */
-    section {
-      position: relative;
-      z-index: 1;
-      padding: 5rem 2rem;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
+    section { position: relative; z-index: 1; padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+    .section-label { font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
+    .section-title { font-family: 'Space Mono', monospace; font-size: clamp(1.4rem, 3vw, 2.2rem); font-weight: 700; margin-bottom: 3rem; }
 
-    .section-label {
-      font-family: 'Space Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.75rem;
-    }
-
-    .section-title {
-      font-family: 'Space Mono', monospace;
-      font-size: clamp(1.4rem, 3vw, 2.2rem);
-      font-weight: 700;
-      margin-bottom: 3rem;
-      color: var(--text);
-    }
-
-    /* PROYECTO */
-    .project-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-    }
+    .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
     @media (max-width: 640px) { .project-grid { grid-template-columns: 1fr; } }
+    .project-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; transition: all 0.3s; }
+    .project-card:hover { border-color: rgba(0,229,255,0.4); transform: translateY(-2px); }
+    .project-card .icon { font-size: 24px; margin-bottom: 12px; }
+    .project-card h3 { font-family: 'Space Mono', monospace; font-size: 13px; color: var(--accent); margin-bottom: 8px; text-transform: uppercase; }
+    .project-card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
 
-    .project-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.5rem;
-      transition: border-color 0.3s, transform 0.3s;
-    }
-    .project-card:hover {
-      border-color: rgba(0,229,255,0.4);
-      transform: translateY(-2px);
-    }
-    .project-card .icon {
-      font-size: 24px;
-      margin-bottom: 12px;
-    }
-    .project-card h3 {
-      font-family: 'Space Mono', monospace;
-      font-size: 13px;
-      letter-spacing: 0.05em;
-      color: var(--accent);
-      margin-bottom: 8px;
-      text-transform: uppercase;
-    }
-    .project-card p {
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    /* TEAM */
-    .team-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-      gap: 1.5rem;
-    }
-
+    /* TEAM CARDS CREATIVAS */
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.8rem; }
     .member-card {
-      background: var(--card);
+      background: linear-gradient(135deg, var(--bg2) 0%, var(--bg3) 100%);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2rem 1.5rem;
+      border-radius: 24px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      overflow: hidden;
+      position: relative;
+    }
+    .member-card:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 10px 30px rgba(0,229,255,0.1); }
+    
+    .member-header {
+      position: relative;
+      padding: 1.8rem 1.5rem 1rem;
       text-align: center;
-      transition: border-color 0.3s, transform 0.3s;
-      cursor: default;
+      background: linear-gradient(135deg, rgba(0,229,255,0.05) 0%, transparent 100%);
     }
-    .member-card:hover {
-      border-color: rgba(0,229,255,0.4);
-      transform: translateY(-4px);
-    }
-
-    .avatar {
-      width: 72px;
-      height: 72px;
+    .avatar-img {
+      width: 100px;
+      height: 100px;
       border-radius: 50%;
+      margin: 0 auto 1rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: 'Space Mono', monospace;
-      font-size: 20px;
-      font-weight: 700;
-      margin: 0 auto 1rem;
-      border: 2px solid var(--border);
+      font-size: 48px;
+      background: var(--bg);
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 20px rgba(0,229,255,0.3);
+      transition: all 0.3s;
+      overflow: hidden;
     }
-
-    .av-0 { background: rgba(0,229,255,0.1); color: var(--accent); border-color: rgba(0,229,255,0.3); }
-    .av-1 { background: rgba(124,58,237,0.12); color: #a78bfa; border-color: rgba(124,58,237,0.3); }
-    .av-2 { background: rgba(16,185,129,0.1); color: #34d399; border-color: rgba(16,185,129,0.3); }
-    .av-3 { background: rgba(245,158,11,0.1); color: #fbbf24; border-color: rgba(245,158,11,0.3); }
-    .av-4 { background: rgba(239,68,68,0.1); color: #f87171; border-color: rgba(239,68,68,0.3); }
-
-    .member-name {
-      font-family: 'Space Mono', monospace;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 4px;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
+    .avatar-img img { width: 100%; height: 100%; object-fit: cover; }
+    .avatar-img i { font-size: 48px; color: var(--accent); }
+    
+    .member-name { font-family: 'Space Mono', monospace; font-size: 1.2rem; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+    .member-role { font-size: 12px; color: var(--muted); margin-bottom: 8px; display: inline-block; background: rgba(0,229,255,0.1); padding: 4px 12px; border-radius: 20px; }
+    .expand-icon { font-size: 20px; color: var(--accent); margin-top: 8px; transition: transform 0.3s; }
+    
+    .member-details {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.33, 1, 0.68, 1);
+      background: rgba(0, 0, 0, 0.3);
+      padding: 0 1.2rem;
     }
-    .member-role {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    /* STACK */
-    .stack-row {
+    .member-card.open .member-details { max-height: 500px; padding: 1.2rem 1.2rem 1.5rem; }
+    .member-card.open .expand-icon { transform: rotate(180deg); }
+    
+    .info-section { margin-bottom: 1rem; }
+    .info-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+    .info-label i { font-size: 11px; }
+    .info-text { font-size: 13px; color: var(--text); line-height: 1.5; background: rgba(255,255,255,0.03); padding: 8px 12px; border-radius: 12px; }
+    
+    .skills-badge {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 8px;
+      margin-top: 8px;
     }
-    .stack-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 16px;
-      font-family: 'Space Mono', monospace;
-      font-size: 12px;
-      color: var(--text);
-      letter-spacing: 0.05em;
-      transition: border-color 0.2s;
+    .skill-tag {
+      background: linear-gradient(135deg, var(--accent2), var(--pink));
+      font-size: 10px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      color: white;
+      font-weight: 500;
     }
-    .stack-item:hover { border-color: rgba(0,229,255,0.4); }
-    .stack-dot {
-      width: 8px; height: 8px;
-      border-radius: 50%;
-    }
-
-    /* FOOTER */
-    footer {
-      position: relative;
-      z-index: 1;
-      text-align: center;
-      padding: 3rem 2rem;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 13px;
-      font-family: 'Space Mono', monospace;
-      letter-spacing: 0.05em;
-    }
-    footer span { color: var(--accent); }
-
-    /* DIVIDER LINE */
-    .line-divider {
-      height: 1px;
-      background: var(--border);
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    /* ANIMATIONS */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50%       { opacity: 0.4; transform: scale(0.8); }
-    }
-
-    .fade-in {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-    .fade-in.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (max-width: 768px) {
-      .nav-links { display: none; }
-      .sensor-box { flex-direction: column; gap: 1rem; }
-      .sensor-divider { width: 48px; height: 1px; }
-    }
+    
+    .stack-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .stack-item { display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 10px 16px; font-family: 'Space Mono', monospace; font-size: 12px; }
+    .stack-dot { width: 8px; height: 8px; border-radius: 50%; }
+    footer { text-align: center; padding: 3rem 2rem; border-top: 1px solid var(--border); color: var(--muted); font-family: 'Space Mono', monospace; }
+    .line-divider { height: 1px; background: var(--border); max-width: 1100px; margin: 0 auto; }
+    
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.8); } }
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    
+    @media (max-width: 768px) { .nav-links { display: none; } .sensor-box { flex-direction: column; } .sensor-divider { width: 48px; height: 1px; } }
   </style>
 </head>
 <body>
 
-  <!-- NAV -->
-  <nav>
-    <div class="nav-logo">DHT11 · UNJBG</div>
-    <ul class="nav-links">
-      <li><a href="#proyecto">Proyecto</a></li>
-      <li><a href="#equipo">Equipo</a></li>
-      <li><a href="#stack">Tecnologías</a></li>
-    </ul>
-  </nav>
+<nav><div class="nav-logo">DHT11 · UNJBG · CREATIVE LAB</div><ul class="nav-links"><li><a href="#proyecto">Proyecto</a></li><li><a href="#equipo">Equipo</a></li><li><a href="#stack">Tecnologías</a></li></ul></nav>
 
-  <!-- HERO -->
-  <div class="hero">
-    <div class="hero-tag"><span class="live-dot"></span>Investigación Activa · 2025</div>
-    <h1>
-      Sensor DHT11
-      <span>Temperatura & Humedad</span>
-    </h1>
-    <p class="hero-desc">
-      Repositorio para almacenar data capturada con el sensor DHT-11 sobre temperatura y humedad, desde una placa de desarrollo ESP32.
-    </p>
-    <div class="hero-badges">
-      <div class="badge">ESP32</div>
-      <div class="badge">DHT11</div>
-      <div class="badge">IoT</div>
-      <div class="badge">UNJBG</div>
-      <div class="badge">Ciencias · Tecnología</div>
-    </div>
-    <div class="sensor-visual">
-      <div class="sensor-box">
-        <div class="sensor-metric">
-          <div><span class="val" id="temp">24.5</span><span class="unit">°C</span></div>
-          <div class="lbl">Temperatura</div>
+<div class="hero">
+  <div class="hero-tag"><span class="live-dot"></span>Investigación Activa · 2025</div>
+  <h1>Sensor DHT11 <span>Temperatura & Humedad</span></h1>
+  <p class="hero-desc">Repositorio para almacenar data capturada con el sensor DHT-11 sobre temperatura y humedad, desde una placa de desarrollo ESP32.</p>
+  <div class="hero-badges"><div class="badge">ESP32</div><div class="badge">DHT11</div><div class="badge">IoT</div><div class="badge">UNJBG</div></div>
+  <div class="sensor-visual"><div class="sensor-box"><div class="sensor-metric"><div><span class="val" id="temp">24.5</span><span class="unit">°C</span></div><div class="lbl">Temperatura</div></div><div class="sensor-divider"></div><div class="sensor-metric"><div><span class="val" id="hum">61</span><span class="unit">%</span></div><div class="lbl">Humedad</div></div><div class="sensor-divider"></div><div class="sensor-metric"><div><span class="val" style="font-size:1.2rem; color:#a78bfa;">ESP32-S3</span></div><div class="lbl">Plataforma</div></div></div></div>
+</div>
+
+<div class="line-divider"></div>
+<section id="proyecto"><div class="fade-in"><p class="section-label">// 01 — El proyecto</p><h2 class="section-title">¿Qué estamos desarrollando?</h2></div><div class="project-grid"><div class="project-card fade-in"><div class="icon">📡</div><h3>Captura de datos</h3><p>Sensor DHT11 + ESP32 capturan temperatura y humedad en tiempo real.</p></div><div class="project-card fade-in"><div class="icon">🗄️</div><h3>Repositorio de datos</h3><p>Almacenamiento estructurado para análisis y visualización.</p></div><div class="project-card fade-in"><div class="icon">🔌</div><h3>Hardware ESP32</h3><p>Placa de bajo consumo con Wi-Fi/Bluetooth para IoT.</p></div><div class="project-card fade-in"><div class="icon">📊</div><h3>Análisis</h3><p>Identificación de patrones climáticos a lo largo del tiempo.</p></div></div></section>
+
+<div class="line-divider"></div>
+<section id="equipo"><div class="fade-in"><p class="section-label">// 02 — Equipo creativo</p><h2 class="section-title">✨ Investigadores · Click para descubrir ✨</h2></div><div class="team-grid" id="teamGrid"></div></section>
+
+<div class="line-divider"></div>
+<section id="stack"><div class="fade-in"><p class="section-label">// 03 — Tecnologías</p><h2 class="section-title">Stack tecnológico</h2></div><div class="stack-row fade-in"><div class="stack-item"><div class="stack-dot" style="background:#00e5ff;"></div>Sensor DHT11</div><div class="stack-item"><div class="stack-dot" style="background:#a78bfa;"></div>ESP32</div><div class="stack-item"><div class="stack-dot" style="background:#34d399;"></div>Wi-Fi / IoT</div><div class="stack-item"><div class="stack-dot" style="background:#fbbf24;"></div>Arduino IDE</div><div class="stack-item"><div class="stack-dot" style="background:#f87171;"></div>Base de datos</div><div class="stack-item"><div class="stack-dot" style="background:#00e5ff;"></div>Monitoreo实时</div></div></section>
+
+<footer><p>Universidad Nacional Jorge Basadre Grohmann · <span>UNJBG</span></p><p style="margin-top:8px; font-size:11px;">Perfiles creativos · Presentación del equipo · Resultados próximos</p></footer>
+
+<script>
+  const teamData = [
+    { id: 0, initials: "🚀", name: "Grover Chambilla", role: "Ingeniero IoT · Líder", bio: "Apasionado por los sistemas embebidos y la automatización. 5+ años de experiencia en ESP32 y sensores.", hobbies: "🎸 Tocar guitarra, 🏃 Running, 📚 Ciencia ficción", gustos: "🌌 Astronomía, ☕ Café de especialidad", skills: ["ESP32", "C++", "Python", "Docker"], avatar: "photos/grover.jpg" },
+    { id: 1, initials: "📊", name: "Noemí Chura", role: "Data Scientist", bio: "Especialista en análisis de datos y visualización. Transforma datos crudos en insights accionables.", hobbies: "📈 Estadísticas, 🎨 Data Art, 🧘 Yoga", gustos: "📊 Big Data, 🎵 Música lo-fi", skills: ["Python", "SQL", "Tableau", "Machine Learning"], avatar: "photos/noemi.jpg" },
+    { id: 2, initials: "🔬", name: "Katherin Quispe", role: "Investigadora Ambiental", bio: "Estudia microclimas y patrones climáticos urbanos. Apasionada por la sostenibilidad.", hobbies: "🌱 Jardinería, 📸 Fotografía, 🥾 Senderismo", gustos: "🌍 Ecología, 🍃 Plantas", skills: ["R", "GIS", "Sensores ambientales", "Análisis estadístico"], avatar: "photos/katherin.jpg" },
+    { id: 3, initials: "🎨", name: "Lizeth Hancco", role: "Frontend · UX/UI", bio: "Diseña experiencias interactivas y dashboards para visualización de datos IoT.", hobbies: "🎨 Ilustración, 🎮 Videojuegos, ✍️ Lettering", gustos: "🌈 Diseño UI, 🖌️ Tipografía", skills: ["React", "Vue", "Tailwind", "Figma"], avatar: "photos/lizeth.jpg" },
+    { id: 4, initials: "📝", name: "Fernanda Mamani", role: "Comunicadora Científica", bio: "Divulga el conocimiento técnico y gestiona repositorios open-source del proyecto.", hobbies: "📝 Escribir, 🎭 Teatro, 🧩 Puzzles", gustos: "📚 Divulgación, 🎙️ Podcasts", skills: ["Comunicación", "Gestión de proyectos", "Git", "Documentación técnica"], avatar: "photos/fernanda.jpg" }
+  ];
+
+  let currentEditMember = null;
+
+  function renderTeam() {
+    const container = document.getElementById('teamGrid');
+    if (!container) return;
+    container.innerHTML = '';
+    teamData.forEach(member => {
+      const card = document.createElement('div');
+      card.className = 'member-card';
+      card.dataset.id = member.id;
+      card.innerHTML = `
+        <div class="member-header">
+          <div class="avatar-img" id="avatar-${member.id}">
+            <img src="${member.avatar}" alt="avatar" style="width:100%; height:100%; object-fit:cover;" onerror="this.src='https://via.placeholder.com/100x100?text=Foto'">
+          </div>
+          <div class="member-name">${escapeHtml(member.name)}</div>
+          <div class="member-role">${escapeHtml(member.role)}</div>
+          <div class="expand-icon"><i class="fas fa-chevron-down"></i></div>
         </div>
-        <div class="sensor-divider"></div>
-        <div class="sensor-metric">
-          <div><span class="val" id="hum">61</span><span class="unit">%</span></div>
-          <div class="lbl">Humedad</div>
+        <div class="member-details">
+          <div class="info-section"><div class="info-label"><i class="fas fa-user"></i> SOBRE MÍ</div><div class="info-text">${escapeHtml(member.bio)}</div></div>
+          <div class="info-section"><div class="info-label"><i class="fas fa-heart"></i> HOBBIES</div><div class="info-text">${escapeHtml(member.hobbies)}</div></div>
+          <div class="info-section"><div class="info-label"><i class="fas fa-star"></i> GUSTOS</div><div class="info-text">${escapeHtml(member.gustos)}</div></div>
+          <div class="info-section"><div class="info-label"><i class="fas fa-code"></i> HABILIDADES</div><div class="skills-badge">${member.skills.map(s => `<span class="skill-tag">${escapeHtml(s)}</span>`).join('')}</div></div>
         </div>
-        <div class="sensor-divider"></div>
-        <div class="sensor-metric">
-          <div><span class="val" style="font-size:1.2rem; color:#a78bfa;">ESP32</span></div>
-          <div class="lbl">Plataforma</div>
-        </div>
-      </div>
-    </div>
-  </div>
+      `;
+      container.appendChild(card);
+    });
 
-  <div class="line-divider"></div>
+    document.querySelectorAll('.member-card').forEach(card => {
+      const header = card.querySelector('.member-header');
+      header.addEventListener('click', () => card.classList.toggle('open'));
+    });
+  }
 
-  <!-- PROYECTO -->
-  <section id="proyecto">
-    <div class="fade-in">
-      <p class="section-label">// 01 — El proyecto</p>
-      <h2 class="section-title">¿Qué estamos desarrollando?</h2>
-    </div>
-    <div class="project-grid">
-      <div class="project-card fade-in">
-        <div class="icon">📡</div>
-        <h3>Captura de datos</h3>
-        <p>El sensor DHT11 conectado a una placa ESP32 captura en tiempo real los valores de temperatura y humedad del ambiente.</p>
-      </div>
-      <div class="project-card fade-in">
-        <div class="icon">🗄️</div>
-        <h3>Repositorio de datos</h3>
-        <p>Los datos capturados se almacenan en un repositorio estructurado para su posterior análisis y visualización.</p>
-      </div>
-      <div class="project-card fade-in">
-        <div class="icon">🔌</div>
-        <h3>Hardware ESP32</h3>
-        <p>Placa de desarrollo de bajo consumo con conectividad Wi-Fi y Bluetooth integrada, ideal para proyectos IoT.</p>
-      </div>
-      <div class="project-card fade-in">
-        <div class="icon">📊</div>
-        <h3>Análisis</h3>
-        <p>Los datos almacenados permiten identificar patrones de temperatura y humedad a lo largo del tiempo.</p>
-      </div>
-    </div>
-  </section>
+  function escapeHtml(str) { return String(str).replace(/[&<>]/g, function(m){if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
 
-  <div class="line-divider"></div>
+  setInterval(() => {
+    const tempElem = document.getElementById('temp');
+    const humElem = document.getElementById('hum');
+    if (tempElem) tempElem.textContent = (24.5 + (Math.random() - 0.5) * 2).toFixed(1);
+    if (humElem) humElem.textContent = Math.round(61 + (Math.random() - 0.5) * 6);
+  }, 3000);
 
-  <!-- EQUIPO -->
-  <section id="equipo">
-    <div class="fade-in">
-      <p class="section-label">// 02 — Integrantes</p>
-      <h2 class="section-title">Equipo de investigación</h2>
-    </div>
-    <div class="team-grid">
-      <div class="member-card fade-in">
-        <div class="avatar av-0">GC</div>
-        <div class="member-name">Grover Chambilla</div>
-        <div class="member-role">Investigador</div>
-      </div>
-      <div class="member-card fade-in">
-        <div class="avatar av-1">NC</div>
-        <div class="member-name">Noemí Chura</div>
-        <div class="member-role">Investigadora</div>
-      </div>
-      <div class="member-card fade-in">
-        <div class="avatar av-2">KQ</div>
-        <div class="member-name">Katherin Quispe</div>
-        <div class="member-role">Investigadora</div>
-      </div>
-      <div class="member-card fade-in">
-        <div class="avatar av-3">LH</div>
-        <div class="member-name">Lizeth Hancco</div>
-        <div class="member-role">Investigadora</div>
-      </div>
-      <div class="member-card fade-in">
-        <div class="avatar av-4">FM</div>
-        <div class="member-name">Fernanda Mamani</div>
-        <div class="member-role">Investigadora</div>
-      </div>
-    </div>
-  </section>
-
-  <div class="line-divider"></div>
-
-  <!-- STACK -->
-  <section id="stack">
-    <div class="fade-in">
-      <p class="section-label">// 03 — Tecnologías</p>
-      <h2 class="section-title">Stack tecnológico</h2>
-    </div>
-    <div class="stack-row fade-in">
-      <div class="stack-item"><div class="stack-dot" style="background:#00e5ff;"></div>Sensor DHT11</div>
-      <div class="stack-item"><div class="stack-dot" style="background:#a78bfa;"></div>ESP32</div>
-      <div class="stack-item"><div class="stack-dot" style="background:#34d399;"></div>Wi-Fi / IoT</div>
-      <div class="stack-item"><div class="stack-dot" style="background:#fbbf24;"></div>Arduino IDE</div>
-      <div class="stack-item"><div class="stack-dot" style="background:#f87171;"></div>Almacenamiento de datos</div>
-      <div class="stack-item"><div class="stack-dot" style="background:#00e5ff;"></div>Monitoreo en tiempo real</div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer>
-    <p>Universidad Nacional Jorge Basadre Grohmann · <span>UNJBG</span></p>
-    <p style="margin-top:8px; font-size:11px; opacity:0.5;">Proyecto: Sensor DHT11 Temperatura & Humedad · 2025</p>
-  </footer>
-
-  <script>
-    // Animación de números del sensor (simulación)
-    function randomize(base, range) {
-      return (base + (Math.random() - 0.5) * range).toFixed(1);
-    }
-    setInterval(() => {
-      document.getElementById('temp').textContent = randomize(24.5, 2);
-      document.getElementById('hum').textContent = Math.round(61 + (Math.random() - 0.5) * 6);
-    }, 3000);
-
-    // Scroll fade-in
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) { e.target.classList.add('visible'); }
-      });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-  </script>
+  const observer = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  
+  renderTeam();
+</script>
 </body>
 </html>
